@@ -1,0 +1,11 @@
+my_as: "4200000203"
+base_address_offset: 1
+
+# Interface descriptions (host-specific)
+interface_descr_ae100: ISL-to-sw03
+interface_descr_ae102: Downlink-sw06
+
+# Loopback (explicit per host)
+interface_addr_lo0_0_inet_0: 10.0.36.203/32
+interface_addr_lo0_0_inet6_0: "2001:db8:244::203/128"
+interface_addr_lo0_20_inet_0: 10.0.36.203/32

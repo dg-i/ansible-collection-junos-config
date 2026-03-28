@@ -1,0 +1,30 @@
+# ── Personalized users (groups) ──────────────────────────────────────
+# Generated with:
+#   junoscfg convert -e yaml users.conf \
+#     | junoscfg edityaml rename-root --to global_personalized_users
+#
+global_personalized_users:
+  groups:
+    group:
+    - name: global-personalized-users
+      system:
+        login:
+          user:
+          - authentication:
+              ssh-ed25519:
+              - name: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAi0JBYbWzKOnKSOdcg8orn42m4/o69RoEBgh6eby8e
+                  alice@example.net
+            class: super-user
+            name: alice
+          - authentication:
+              ssh-ed25519:
+              - name: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEdX14abvoLuRMmL+iLBgBRQ9+2m5s282mZnKS44iSRb
+                  bob@example.net
+            class: read-only
+            name: bob
+          - authentication:
+              ssh-ed25519:
+              - name: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGeDJskiFjLSNVhgOjpuQgKeMrLEJ+W1dnwKCfd/box
+                  charlie@example.net
+            class: operator
+            name: charlie

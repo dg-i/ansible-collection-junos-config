@@ -1,0 +1,22 @@
+/* interfaces_merged | dgi.junos_config.render(path="interfaces", relative=True) */
+{# ── Interfaces (shared + host-specific, merged in site.yml) ── #}
+interfaces {
+    {{ interfaces_merged | dgi.junos_config.render(path="interfaces", relative=True) | indent(4, True) }}
+}
+
+/* filtered_bgp_peers | dgi.junos_config.render(path="protocols.bgp", relative=True)  */
+{# ── BGP (own AS filtered out) ──────────────────────── #}
+protocols {
+    bgp {
+         {{ filtered_bgp_peers | dgi.junos_config.render(path="protocols.bgp", relative=True) | indent(8, True)  }}
+    }
+}
+
+/* render groups global-personalized-users directly from ansible variable global_personalized_users */
+{% if global_personalized_users is defined %}
+{{ global_personalized_users | dgi.junos_config.render() }}
+{% endif %}
+
+{% if routing_instance_mgmt is defined %}
+{{ routing_instance_mgmt | dgi.junos_config.render() }}
+{% endif %}
