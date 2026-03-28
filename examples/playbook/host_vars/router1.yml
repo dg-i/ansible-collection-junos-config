@@ -1,0 +1,34 @@
+my_as: "4200000104"
+base_address_offset: 0
+
+# Interface descriptions (host-specific)
+interface_descr_ae100: ISL-to-sw04
+interface_descr_ae102: Downlink-sw05
+
+# Loopback (explicit per host)
+interface_addr_lo0_0_inet_0: 10.0.36.104/32
+interface_addr_lo0_0_inet6_0: "2001:db8:244::104/128"
+interface_addr_lo0_20_inet_0: 10.0.36.104/32
+
+# Interfaces that only exist on this router.
+# Merged into interfaces_cfg via combine(list_merge='append') in site.yml.
+interfaces_host_var:
+  interfaces:
+    interface:
+    - description: 'Server: db01.dc1.example.net (eth0)'
+      mtu: '9192'
+      name: ge-0/0/2
+      unit:
+      - family:
+          inet:
+            address:
+            - name: 10.0.5.1/30
+        name: '0'
+    - description: 'Server: app01.dc1.example.net (eth0)'
+      name: ge-0/0/3
+      unit:
+      - family:
+          inet:
+            address:
+            - name: 10.0.5.5/30
+        name: '0'

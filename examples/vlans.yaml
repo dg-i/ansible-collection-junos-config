@@ -1,0 +1,22 @@
+configuration:
+  vlans:
+    vlan:
+      VLAN100:
+        description: Production VLAN
+        domain-type: bridge
+        l3-interface: irb.100
+        no-local-switching: true
+        vlan-id: '100'
+        vlan-id-list:
+        - '100'
+        - '200'
+        vlan-tags:
+          inner: '200'
+          outer: '100'
+        vxlan:
+          encapsulate-inner-vlan: true
+          multicast-group: 239.1.1.1
+          vni: 10001
+      VLAN200:
+        description: Management VLAN
+        vlan-id: '200'

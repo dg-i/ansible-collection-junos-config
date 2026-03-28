@@ -1,0 +1,55 @@
+configuration:
+  'xe-0/0/0 description Core: sw01.dc1.example.net [40Gbit] (PRIMARY)': true
+  xe-0/0/0 bypass-queueing-chip: true
+  xe-0/0/0 vlan-tagging: true
+  xe-0/0/0 vlan-offload: true
+  xe-0/0/0 mtu 9216: true
+  xe-0/0/0 unit 7 description L3-Encapsulated-Sniffing: true
+  xe-0/0/0 unit 7 vlan-id 7: true
+  xe-0/0/0 unit 7 family inet address 10.4.48.1/20: true
+  xe-0/0/0 unit 8 description sniffing: true
+  xe-0/0/0 unit 8 vlan-id 8: true
+  xe-0/0/0 unit 100 alias Trunk-Transit-A: true
+  'xe-0/0/0 unit 100 description Transit: peer-a.example.com [2000Mbit]': true
+  xe-0/0/0 unit 100 vlan-id 100: true
+  xe-0/0/0 unit 100 family inet filter input inet-external-filter: true
+  xe-0/0/0 unit 100 family inet address 198.51.100.11/29: true
+  xe-0/0/0 unit 100 family inet6 filter input inet6-external-filter: true
+  xe-0/0/0 unit 100 family inet6 address 2001:db8:100::3/64: true
+  xe-0/0/0 unit 200 alias Trunk-Transit-B: true
+  'xe-0/0/0 unit 200 description Transit: peer-b.example.net [1000Mbit]': true
+  xe-0/0/0 unit 200 vlan-id 200: true
+  xe-0/0/0 unit 200 family inet filter input inet-external-filter: true
+  xe-0/0/0 unit 200 family inet address 203.0.113.244/29: true
+  xe-0/0/0 unit 200 family inet6 filter input inet6-external-filter: true
+  xe-0/0/0 unit 200 family inet6 address 2001:db8:200::f4c/125: true
+  'xe-0/0/0 unit 300 description Core: router01.example.net (TBD)': true
+  xe-0/0/0 unit 300 vlan-id 300: true
+  xe-0/0/0 unit 300 family inet address 192.0.2.214/31: true
+  xe-0/0/0 unit 300 family inet6 address 2001:db8:300::1/112: true
+  xe-0/0/0 unit 400 disable: true
+  'xe-0/0/0 unit 400 description Peer: cdn01.example.net (disabled)': true
+  xe-0/0/0 unit 400 vlan-id 400: true
+  xe-0/0/0 unit 400 family inet filter input inet-external-filter: true
+  xe-0/0/0 unit 400 family inet address 192.0.2.192/31: true
+  xe-0/0/0 unit 400 family inet6 filter input inet6-external-filter: true
+  xe-0/0/0 unit 400 family inet6 address 2001:db8:400::1/112: true
+  'xe-0/0/1 description Core: sw02.dc1.example.net [40Gbit] (BACKUP)': true
+  xe-0/0/1 disable: true
+  xe-0/0/1 bypass-queueing-chip: true
+  xe-0/0/1 vlan-tagging: true
+  xe-0/0/1 vlan-offload: true
+  fxp0 description Management port: true
+  fxp0 unit 0 alias management_if: true
+  fxp0 unit 0 family inet address 10.0.16.115/20: true
+  lo0 unit 0 description loopback: true
+  lo0 unit 0 family inet filter input protect-re: true
+  lo0 unit 0 family inet address 192.0.2.228/32: true
+  lo0 unit 0 family inet address 198.51.100.106/32: true
+  lo0 unit 0 family inet6 filter input protect-re-v6: true
+  lo0 unit 0 family inet6 address 2001:db8:a00::106/128: true
+  lo0 unit 0 family inet6 address 2001:db8:b00::6/128: true
+  lo0 unit 100 family inet address 198.51.100.11/32: true
+  lo0 unit 100 family inet6 address 2001:db8:100::3/128: true
+  lo0 unit 200 family inet address 203.0.113.244/32: true
+  lo0 unit 200 family inet6 address 2001:db8:200::f4c/128: true

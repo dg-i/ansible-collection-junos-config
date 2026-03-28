@@ -1,0 +1,23 @@
+[project]
+name = "dgi-junos-config"
+version = "1.0.0"
+description = "Ansible Collection for Junos configuration generation — powered by junoscfg"
+requires-python = ">=3.10"
+
+dependencies = [
+    "junoscfg>=0.5.8",
+]
+
+[project.optional-dependencies]
+ansible = [
+    "ansible-core",
+]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+include = ["plugins*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

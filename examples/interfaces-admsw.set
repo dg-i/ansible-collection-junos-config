@@ -1,0 +1,43 @@
+set ge-0/0/0 description Core: srv06.dc1.example.net (igb0)
+set ge-0/0/1 description Core: gw01.dc1.example.net (eth1 ospf)
+set ge-0/0/1 mtu 9192
+set ge-0/0/1 unit 0 family inet address 10.0.2.64/31
+set ge-0/0/8 description Core: sw01.dc1.example.net (Gi1/47 l2 migration)
+set ge-0/0/8 mtu 9192
+set ge-0/0/8 unit 0 family ethernet-switching interface-mode trunk
+set ge-0/0/8 unit 0 family ethernet-switching vlan members VX3001020
+set ge-0/0/15 description Core: access interface test dc1-mgmt
+set ge-0/0/15 mtu 9192
+set ge-0/0/15 unit 0 family ethernet-switching interface-mode access
+set ge-0/0/15 unit 0 family ethernet-switching vlan members VX3001020
+set xe-0/1/0 description Core: sw03.dc2.example.net (xe-0/1/0 via W C23) [10G]
+set xe-0/1/0 mtu 9192
+set xe-0/1/0 unit 0 family inet address 10.0.39.0/31
+set xe-0/1/0 unit 0 family inet6 address 2001:db8:44:11::1:1/112
+set xe-0/1/2 description Core: sw05.dc1.example.net (xe-0/1/0) [10G]
+set xe-0/1/2 ether-options 802.3ad ae102
+set mge-0/2/0 description Core: sw04.dc1.example.net (mge-0/2/0) [10G]
+set mge-0/2/0 ether-options 802.3ad ae100
+set mge-0/2/1 description Core: sw04.dc1.example.net (mge-0/2/1) [10G]
+set mge-0/2/1 ether-options 802.3ad ae100
+set ae100 description ISL-to-sw04
+set ae100 mtu 9192
+set ae100 aggregated-ether-options lacp active
+set ae100 unit 0 family inet address 10.0.39.10/31
+set ae100 unit 0 family inet6 address 2001:db8:244:11::1:1/112
+set ae102 description Downlink-sw05
+set ae102 mtu 9192
+set ae102 aggregated-ether-options lacp active
+set ae102 aggregated-ether-options lacp periodic fast
+set ae102 aggregated-ether-options lacp system-id 00:20:00:11:00:15
+set ae102 aggregated-ether-options lacp admin-key 102
+set ae102 unit 0 family ethernet-switching interface-mode trunk
+set ae102 unit 0 family ethernet-switching vlan members VX3001020
+set irb unit 20 proxy-macip-advertisement
+set irb unit 20 virtual-gateway-accept-data
+set irb unit 20 description Device-Management
+set irb unit 20 family inet address 10.0.16.13/20
+set lo0 unit 0 family inet address 10.0.36.103/32
+set lo0 unit 0 family inet6 address 2001:db8:244::103/128
+set lo0 unit 20 description Loopback OSPF admin
+set lo0 unit 20 family inet address 10.0.36.103/32

@@ -1,0 +1,51 @@
+- name: Generate Junos configuration
+  hosts: routers
+  gather_facts: false
+  collections:
+    - dgi.junos_config
+
+  tasks:
+    # Remove neighbors whose peer-as matches this host's own AS number.
+    # Each host defines my_as in host_vars — this filters the shared
+    # peer list down to only remote peers.
+    - name: Filter BGP neighbors (exclude own AS)
+      ansible.builtin.set_fact:
+        bgp_neighbors_filtered: >-
+          {{ bgp_peers_cfg.protocols.bgp.group[0].neighbor
+             | rejectattr('peer-as', 'equalto', my_as) | list }}
+
+    # Rebuild the full BGP config tree with the filtered neighbor list
+    # and the host-specific local-as. This produces a dict that the
+    # render filter can consume directly.
+    - name: Build BGP config with filtered peers and local-as
+      ansible.builtin.set_fact:
+        filtered_bgp_peers: >-
+          {{ bgp_peers_cfg | combine({
+               'protocols': {'bgp': {'group': [
+                 bgp_peers_cfg.protocols.bgp.group[0] | combine({
+                   'local-as': {'as-number': my_as},
+                   'neighbor': bgp_neighbors_filtered
+                 })
+               ]}}
+             }, recursive=True) }}
+
+    # Merge host-specific interfaces into the shared config.
+    # interfaces_host_var defaults to empty so hosts without extra
+    # interfaces (e.g. router2) just use the group config as-is.
+    - name: Merge host-specific interfaces into shared config
+      ansible.builtin.set_fact:
+        interfaces_merged: >-
+          {{ interfaces_cfg | combine(
+               interfaces_host_var | default({}, true),
+               recursive=True, list_merge='append') }}
+
+    - name: Create output directory
+      ansible.builtin.file:
+        path: temp
+        state: directory
+      run_once: true
+
+    - name: Render Junos config to file
+      ansible.builtin.template:
+        src: junos.conf.j2
+        dest: "temp/{{ inventory_hostname }}.conf"

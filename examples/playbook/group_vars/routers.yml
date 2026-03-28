@@ -1,0 +1,203 @@
+# ── BGP peers ────────────────────────────────────────────────────────
+# Generated with:
+#   junoscfg convert -e yaml examples/protocols-admsw.conf \
+#     | junoscfg edityaml rename-root --to bgp_peers_cfg
+#
+bgp_peers_cfg:
+  protocols:
+    bgp:
+      group:
+      - apply-flags replace: true
+        type: internal
+        log-updown:
+        - null
+        local-address: 10.0.36.103
+        local-as:
+          as-number: '4200000103'
+        name: overlay
+        neighbor:
+        - description: 'overlay: sw04'
+          name: 10.0.36.104
+          peer-as: '4200000104'
+        - description: 'overlay: sw03-dc2'
+          name: 10.0.36.203
+          peer-as: '4200000203'
+        - description: 'overlay: sw04-dc2'
+          name: 10.0.36.204
+          peer-as: '4200000204'
+        - description: 'overlay: sw05-dc2'
+          name: 10.0.36.205
+          peer-as: '4200000205'
+        - description: 'overlay: sw06-dc2'
+          name: 10.0.36.206
+          peer-as: '4200000206'
+
+# ── Interfaces (ansibilized) ─────────────────────────────────────────
+# Generated with:
+#   junoscfg convert -e yaml examples/interfaces-admsw.set \
+#     | junoscfg edityaml rename-root --to interfaces_cfg \
+#     | junoscfg edityaml ansibilize --root "interfaces_cfg" \
+#         -P "interface_addr:interfaces.interface[*].unit[*].family.*.address[*].name" \
+#         -p "interface_descr:interfaces.interface[*].description" \
+#         -p "interface_unit_descr:interfaces.interface[*].unit[*].description" \
+#         -p "interface_mtu:interfaces.interface[*].mtu"
+#
+# -P (uppercase) marks interface_addr_* as per-host (host_vars).
+# -p (lowercase) variables are shared defaults (group_vars).
+# interface_descr_ae100 and interface_descr_ae102 are manually moved
+# to host_vars because ISL peer names differ per router.
+
+# --- interface descriptions (shared) ---
+# interface_descr_ae100 and interface_descr_ae102 are per-host (see host_vars/)
+interface_descr_ge_0_0_0: 'Core: srv06.dc1.example.net (igb0)'
+interface_descr_ge_0_0_1: 'Core: gw01.dc1.example.net (eth1 ospf)'
+interface_descr_ge_0_0_15: 'Core: access interface test dc1-mgmt'
+interface_descr_ge_0_0_8: 'Core: sw01.dc1.example.net (Gi1/47 l2 migration)'
+interface_descr_mge_0_2_0: 'Core: sw04.dc1.example.net (mge-0/2/0) [10G]'
+interface_descr_mge_0_2_1: 'Core: sw04.dc1.example.net (mge-0/2/1) [10G]'
+interface_descr_xe_0_1_0: 'Core: sw03.dc2.example.net (xe-0/1/0 via W C23) [10G]'
+interface_descr_xe_0_1_2: 'Core: sw05.dc1.example.net (xe-0/1/0) [10G]'
+
+# --- interface MTUs (shared) ---
+interface_mtu_ae100: '9192'
+interface_mtu_ae102: '9192'
+interface_mtu_ge_0_0_1: '9192'
+interface_mtu_ge_0_0_15: '9192'
+interface_mtu_ge_0_0_8: '9192'
+interface_mtu_xe_0_1_0: '9192'
+
+# --- point-to-point addresses (Jinja2 arithmetic: base + offset) ---
+interface_addr_ge_0_0_1_0_inet_0: "10.0.2.{{ 64 + base_address_offset }}/31"
+interface_addr_xe_0_1_0_0_inet_0: "10.0.39.{{ 0 + base_address_offset }}/31"
+interface_addr_xe_0_1_0_0_inet6_0: "2001:db8:44:11::1:{{ 1 + base_address_offset }}/112"
+interface_addr_ae100_0_inet_0: "10.0.39.{{ 10 + base_address_offset }}/31"
+interface_addr_ae100_0_inet6_0: "2001:db8:244:11::1:{{ 1 + base_address_offset }}/112"
+interface_addr_irb_20_inet_0: "10.0.16.{{ 104 + base_address_offset }}/20"
+
+# --- unit descriptions (shared) ---
+interface_unit_descr_irb_20: Device-Management
+interface_unit_descr_lo0_20: Loopback OSPF admin
+
+# --- interfaces config (templatized) ---
+interfaces_cfg:
+  interfaces:
+    interface:
+    - description: '{{ interface_descr_ge_0_0_0 }}'
+      name: ge-0/0/0
+    - description: '{{ interface_descr_ge_0_0_1 }}'
+      mtu: '{{ interface_mtu_ge_0_0_1 }}'
+      name: ge-0/0/1
+      unit:
+      - family:
+          inet:
+            address:
+            - name: '{{ interface_addr_ge_0_0_1_0_inet_0 }}'
+        name: '0'
+    - description: '{{ interface_descr_ge_0_0_8 }}'
+      mtu: '{{ interface_mtu_ge_0_0_8 }}'
+      name: ge-0/0/8
+      unit:
+      - family:
+          ethernet-switching:
+            interface-mode: trunk
+            vlan:
+              members: VX3001020
+        name: '0'
+    - description: '{{ interface_descr_ge_0_0_15 }}'
+      mtu: '{{ interface_mtu_ge_0_0_15 }}'
+      name: ge-0/0/15
+      unit:
+      - family:
+          ethernet-switching:
+            interface-mode: access
+            vlan:
+              members: VX3001020
+        name: '0'
+    - description: '{{ interface_descr_xe_0_1_0 }}'
+      mtu: '{{ interface_mtu_xe_0_1_0 }}'
+      name: xe-0/1/0
+      unit:
+      - family:
+          inet:
+            address:
+            - name: '{{ interface_addr_xe_0_1_0_0_inet_0 }}'
+          inet6:
+            address:
+            - name: '{{ interface_addr_xe_0_1_0_0_inet6_0 }}'
+        name: '0'
+    - description: '{{ interface_descr_xe_0_1_2 }}'
+      ether-options:
+        802.3ad:
+          bundle: ae102
+      name: xe-0/1/2
+    - description: '{{ interface_descr_mge_0_2_0 }}'
+      ether-options:
+        802.3ad:
+          bundle: ae100
+      name: mge-0/2/0
+    - description: '{{ interface_descr_mge_0_2_1 }}'
+      ether-options:
+        802.3ad:
+          bundle: ae100
+      name: mge-0/2/1
+    - aggregated-ether-options:
+        lacp:
+          active:
+          - null
+      description: '{{ interface_descr_ae100 }}'
+      mtu: '{{ interface_mtu_ae100 }}'
+      name: ae100
+      unit:
+      - family:
+          inet:
+            address:
+            - name: '{{ interface_addr_ae100_0_inet_0 }}'
+          inet6:
+            address:
+            - name: '{{ interface_addr_ae100_0_inet6_0 }}'
+        name: '0'
+    - aggregated-ether-options:
+        lacp:
+          active:
+          - null
+          admin-key: '102'
+          periodic: fast
+          system-id: 00:20:00:11:00:15
+      description: '{{ interface_descr_ae102 }}'
+      mtu: '{{ interface_mtu_ae102 }}'
+      name: ae102
+      unit:
+      - family:
+          ethernet-switching:
+            interface-mode: trunk
+            vlan:
+              members: VX3001020
+        name: '0'
+    - name: irb
+      unit:
+      - description: '{{ interface_unit_descr_irb_20 }}'
+        family:
+          inet:
+            address:
+            - name: '{{ interface_addr_irb_20_inet_0 }}'
+        name: '20'
+        proxy-macip-advertisement:
+        - null
+        virtual-gateway-accept-data:
+        - null
+    - name: lo0
+      unit:
+      - family:
+          inet:
+            address:
+            - name: '{{ interface_addr_lo0_0_inet_0 }}'
+          inet6:
+            address:
+            - name: '{{ interface_addr_lo0_0_inet6_0 }}'
+        name: '0'
+      - description: '{{ interface_unit_descr_lo0_20 }}'
+        family:
+          inet:
+            address:
+            - name: '{{ interface_addr_lo0_20_inet_0 }}'
+        name: '20'

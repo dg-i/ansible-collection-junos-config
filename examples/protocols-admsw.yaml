@@ -1,0 +1,15 @@
+configuration:
+  bgp group overlay local-address 10.0.36.103: true
+  bgp group overlay local-as 4200000103: true
+  'bgp group overlay neighbor 10.0.36.104 description overlay: sw04': true
+  bgp group overlay neighbor 10.0.36.104 peer-as 4200000104: true
+  'bgp group overlay neighbor 10.0.36.203 description overlay: sw03-dc2': true
+  bgp group overlay neighbor 10.0.36.203 peer-as 4200000203: true
+  'bgp group overlay neighbor 10.0.36.204 description overlay: sw04-dc2': true
+  bgp group overlay neighbor 10.0.36.204 peer-as 4200000204: true
+  ospf area 0.0.0.0 interface xe-0/1/0.0 passive: true
+  ospf area 0.0.0.0 interface xe-0/1/1.0 passive: true
+  ospf area 0.0.0.0 interface ae100.0 passive: true
+  ospf area 0.0.0.0 interface lo0.0 passive: true
+  ospf external-preference 151: true
+  ospf export mgmt-ospf-Tx: true

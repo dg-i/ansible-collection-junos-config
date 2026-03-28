@@ -1,0 +1,31 @@
+---
+namespace: dgi
+name: junos_config
+version: 1.0.67
+readme: README.md
+authors:
+  - junos-schema-config contributors
+description: >-
+  Junos configuration generation powered by junoscfg. Define
+  your Junos configuration in YAML and render it to production-ready
+  structured config — validated against the Juniper schema.
+license:
+  - MIT
+tags:
+  - junos
+  - juniper
+  - networking
+  - configuration
+repository: https://github.com/dg-i/ansible-collection-junos-config
+build_ignore:
+  - .git
+  - .gitignore
+  - .venv
+  - .pytest_cache
+  - __pycache__
+  - '*.pyc'
+  - '*.tar.gz'
+  - ansible_collections
+  - temp
+  - pyproject.toml
+  - REQUIREMENTS.MD

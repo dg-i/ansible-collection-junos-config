@@ -1,0 +1,10 @@
+configuration:
+  default_via_TRANSIT_A instance-type virtual-router: true
+  default_via_TRANSIT_A routing-options static route 0.0.0.0/0 next-hop 198.51.100.9: true
+  default_via_TRANSIT_A routing-options instance-import LEAK-DIRECT: true
+  default_via_TRANSIT_A interface lo0.100: true
+  default_via_TRANSIT_B instance-type virtual-router: true
+  default_via_TRANSIT_B routing-options static route 0.0.0.0/0 next-hop 203.0.113.1: true
+  default_via_TRANSIT_B routing-options instance-import LEAK-DIRECT: true
+  default_via_TRANSIT_B interface lo0.200: true
+  mgmt_junos routing-options static route 0.0.0.0/0 next-hop 10.0.16.1: true

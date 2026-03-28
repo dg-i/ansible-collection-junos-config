@@ -1,0 +1,11 @@
+[project]
+name = "junos-config-example"
+version = "0.1.0"
+description = "Example Ansible playbook for dgi.junos_config collection"
+requires-python = ">=3.10"
+
+dependencies = [
+    "ansible-core",
+    "junoscfg",
+    "netaddr",
+]

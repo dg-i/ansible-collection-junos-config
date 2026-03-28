@@ -1,0 +1,52 @@
+- name: Generate Junos JSON configuration
+  hosts: routers
+  gather_facts: false
+  collections:
+    - dgi.junos_config
+
+  tasks:
+    - name: Filter BGP neighbors (exclude own AS)
+      ansible.builtin.set_fact:
+        bgp_neighbors_filtered: >-
+          {{ bgp_peers_cfg.protocols.bgp.group[0].neighbor
+             | rejectattr('peer-as', 'equalto', my_as) | list }}
+
+    - name: Build BGP config with filtered peers and local-as
+      ansible.builtin.set_fact:
+        filtered_bgp_peers: >-
+          {{ bgp_peers_cfg | combine({
+               'protocols': {'bgp': {'group': [
+                 bgp_peers_cfg.protocols.bgp.group[0] | combine({
+                   'local-as': {'as-number': my_as},
+                   'neighbor': bgp_neighbors_filtered
+                 })
+               ]}}
+             }, recursive=True) }}
+
+    - name: Merge host-specific interfaces into shared config
+      ansible.builtin.set_fact:
+        interfaces_merged: >-
+          {{ interfaces_cfg | combine(
+               interfaces_host_var | default({}, true),
+               recursive=True, list_merge='append') }}
+
+    # Combine all config sections into a single dict so the template
+    # can render one valid JSON document.
+    - name: Combine all config sections into a single dict
+      ansible.builtin.set_fact:
+        full_config: >-
+          {{ interfaces_merged
+             | combine(filtered_bgp_peers, recursive=True)
+             | combine(global_personalized_users | default({}, true), recursive=True)
+             | combine(routing_instance_mgmt | default({}, true), recursive=True) }}
+
+    - name: Create output directory
+      ansible.builtin.file:
+        path: temp
+        state: directory
+      run_once: true
+
+    - name: Render Junos JSON config to file
+      ansible.builtin.template:
+        src: junos.json.j2
+        dest: "temp/{{ inventory_hostname }}.json"
