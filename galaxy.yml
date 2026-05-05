@@ -1,7 +1,7 @@
 ---
 namespace: dgi
 name: junos_config
-version: 1.0.67
+version: 1.0.68
 readme: README.md
 authors:
   - junos-schema-config contributors
