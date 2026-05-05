@@ -36,7 +36,7 @@ def render(data, path=None, relative=False, strict=False):
 def _convert(data, to_format, path=None, relative=False, strict=False):
     """Shared conversion logic for all render filters."""
     native_data = json.loads(json.dumps(data))
-    yaml_str = yaml.dump({"configuration": native_data}, default_flow_style=False)
+    yaml_str = yaml.dump({"configuration": native_data}, default_flow_style=False, allow_unicode=True)
     try:
         return convert_config(
             yaml_str,
@@ -110,7 +110,7 @@ def validate(data, strict=False):
             are found.
     """
     native_data = json.loads(json.dumps(data))
-    yaml_str = yaml.dump({"configuration": native_data}, default_flow_style=False)
+    yaml_str = yaml.dump({"configuration": native_data}, default_flow_style=False, allow_unicode=True)
 
     if strict:
         try:
